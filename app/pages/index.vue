@@ -141,7 +141,7 @@ async function exportXlsx() {
       <div class="row">
         <NuxtLink to="/invoice/new" class="btn btn-primary">+ Invoice Baru</NuxtLink>
         <NuxtLink to="/units" class="btn">Satuan</NuxtLink>
-        <button class="btn btn-danger" @click="logout">Keluar</button>
+        <button class="btn" @click="logout">Keluar</button>
       </div>
     </div>
 
@@ -155,6 +155,10 @@ async function exportXlsx() {
     <div class="summary">
       <div class="sum unpaid"><small>Belum bayar</small><b>{{ fmtRp(sumOf('unpaid')) }}</b></div>
       <div class="sum paid"><small>Sudah bayar</small><b>{{ fmtRp(sumOf('paid')) }}</b></div>
+      <div class="sum total">
+        <small>Total semua (belum bayar + sudah bayar)</small>
+        <b>{{ fmtRp(sumOf('unpaid') + sumOf('paid')) }}</b>
+      </div>
     </div>
 
     <div class="card">

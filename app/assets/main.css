@@ -74,3 +74,6 @@ input[type='date'], input[type='month'] {
 }
 input[type='date']::-webkit-date-and-time-value,
 input[type='month']::-webkit-date-and-time-value { text-align: left; }
+
+.sum.total { grid-column: 1 / -1; }
+.sum.total b { color: var(--navy); }
