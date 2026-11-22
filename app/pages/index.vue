@@ -156,7 +156,7 @@ async function exportXlsx() {
       <div class="sum unpaid"><small>Belum bayar</small><b>{{ fmtRp(sumOf('unpaid')) }}</b></div>
       <div class="sum paid"><small>Sudah bayar</small><b>{{ fmtRp(sumOf('paid')) }}</b></div>
       <div class="sum total">
-        <small>Total semua (belum bayar + sudah bayar)</small>
+        <small>Total</small>
         <b>{{ fmtRp(sumOf('unpaid') + sumOf('paid')) }}</b>
       </div>
     </div>
