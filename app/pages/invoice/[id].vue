@@ -97,7 +97,7 @@ async function del() {
 }
 
 // ---- Preview & PDF ----
-const paperRef = ref<{ $el: HTMLElement } | null>(null)
+const paperRef = ref<{ $el: HTMLElement; repaginate: () => Promise<void> } | null>(null)
 const exporting = ref(false)
 const busy = ref(false)
 const scale = ref(1)
@@ -133,23 +133,40 @@ const paperStyle = computed(() =>
 )
 
 async function makePdf(): Promise<File> {
-  // @ts-ignore html2pdf.js tidak punya type
-  const html2pdf = (await import('html2pdf.js')).default
+  const [{ default: html2canvas }, { jsPDF }] = await Promise.all([import('html2canvas'), import('jspdf')])
   exporting.value = true // lepas zoom supaya hasil PDF ukurannya pas
   await nextTick()
-  const filename = pdfFileName(draft.value)
-  const blob: Blob = await html2pdf()
-    .set({
-      margin: 0,
-      filename,
-      image: { type: 'jpeg', quality: 0.98 },
-      html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
-      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+  // Pastikan pembagian halaman sudah selesai sebelum difoto
+  await paperRef.value!.repaginate()
+  await nextTick()
+
+  const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' })
+  const papers = Array.from(paperRef.value!.$el.querySelectorAll<HTMLElement>('.paper'))
+  for (const [i, paper] of papers.entries()) {
+    const canvas = await html2canvas(paper, {
+      scale: 2,
+      useCORS: true,
+      scrollX: 0,
+      scrollY: 0,
+      backgroundColor: '#fff',
+      // Hasil foto bisa sedikit lebih tinggi dari preview. Biarkan salinan kertasnya
+      // memanjang (bukan dipotong), supaya tidak ada baris yang hilang
+      onclone: (_doc, el) => {
+        el.style.height = 'auto'
+        el.style.minHeight = '1122px'
+        el.style.overflow = 'visible'
+      },
     })
-    .from(paperRef.value!.$el)
-    .outputPdf('blob')
+    if (i > 0) pdf.addPage()
+    // Kalau lebih tinggi dari A4, kecilkan sedikit supaya muat utuh
+    const k = Math.min(210 / canvas.width, 297 / canvas.height)
+    const w = canvas.width * k
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.98), 'JPEG', (210 - w) / 2, 0, w, canvas.height * k)
+  }
+
   exporting.value = false
-  return new File([blob], filename, { type: 'application/pdf' })
+  const filename = pdfFileName(draft.value)
+  return new File([pdf.output('blob')], filename, { type: 'application/pdf' })
 }
 
 function download(file: File) {

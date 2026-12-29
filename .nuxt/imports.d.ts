@@ -38,4 +38,5 @@ export { useDialog, DialogTone, DialogOptions } from '../app/composables/useDial
 export { useInvoices } from '../app/composables/useInvoices';
 export { useUnits } from '../app/composables/useUnits';
 export { BUSINESS, DEFAULT_UNITS, todayISO, addDaysISO, fmtNum, fmtQty, fmtRp, fmtDate, fmtFileDate, legacyFactor, itemFactor, itemAmount, totals, pdfFileName, Unit, InvoiceItem, Invoice } from '../app/utils/invoice';
+export { paginate, Page } from '../app/utils/paginate';
 export { useNuxtDevTools } from '../node_modules/@nuxt/devtools/dist/runtime/use-nuxt-devtools';

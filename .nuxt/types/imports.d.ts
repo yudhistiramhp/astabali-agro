@@ -80,6 +80,7 @@ declare global {
   const onUnmounted: typeof import('vue').onUnmounted
   const onUpdated: typeof import('vue').onUpdated
   const onWatcherCleanup: typeof import('vue').onWatcherCleanup
+  const paginate: typeof import('../../app/utils/paginate').paginate
   const pdfFileName: typeof import('../../app/utils/invoice').pdfFileName
   const prefetchComponents: typeof import('../../node_modules/nuxt/dist/app/composables/preload').prefetchComponents
   const preloadComponents: typeof import('../../node_modules/nuxt/dist/app/composables/preload').preloadComponents
@@ -230,6 +231,9 @@ declare global {
   // @ts-ignore
   export type { Unit, InvoiceItem, Invoice } from '../../app/utils/invoice'
   import('../../app/utils/invoice')
+  // @ts-ignore
+  export type { Page } from '../../app/utils/paginate'
+  import('../../app/utils/paginate')
 }
 // for vue template auto import
 import { UnwrapRef } from 'vue'
@@ -314,6 +318,7 @@ declare module 'vue' {
     readonly onUnmounted: UnwrapRef<typeof import('vue')['onUnmounted']>
     readonly onUpdated: UnwrapRef<typeof import('vue')['onUpdated']>
     readonly onWatcherCleanup: UnwrapRef<typeof import('vue')['onWatcherCleanup']>
+    readonly paginate: UnwrapRef<typeof import('../../app/utils/paginate')['paginate']>
     readonly pdfFileName: UnwrapRef<typeof import('../../app/utils/invoice')['pdfFileName']>
     readonly prefetchComponents: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/composables/preload')['prefetchComponents']>
     readonly preloadComponents: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/composables/preload')['preloadComponents']>
